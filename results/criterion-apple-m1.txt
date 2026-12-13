@@ -1,0 +1,244 @@
+# Output of `cargo bench`, reformatted. Source of the table in README.md.
+#
+# Environment
+#   machine        MacBook Air (Apple M1), 8 cores, 16 GB
+#   system         macOS 27.2.1 (build 26B131)
+#   toolchain      rustc 1.100.0, cargo 1.100.0, criterion 0.5.1
+#   command        cargo bench          (sample_size 200, warm-up 5 s, from this repo)
+#   machine state  freshly rebooted, no applications running, swap 0.00. The evidence
+#                  that it was quiet is in the data: most confidence intervals below
+#                  are 0.1-0.6% wide.
+#
+# Reformatting notes: Criterion's progress lines and the `change:` blocks were removed.
+# The `change:` blocks compared against a baseline left over from an earlier run on a
+# loaded machine and reported -60% to -77% "improvements" that mean nothing; a run
+# without that baseline prints no comparisons. `thrpt:` lines were removed as well —
+# they are `bytes / time` and nothing else. `time:` lines and outlier counts are
+# verbatim.
+
+
+--- ascii_5_6 (11 B) ---
+
+ascii_5_6/preallocated time:   [31.757 ns 31.777 ns 31.803 ns]
+                      Found 20 outliers among 200 measurements (10.00%)
+
+ascii_5_6/from_push time:   [60.237 ns 60.256 ns 60.279 ns]
+                   Found 11 outliers among 200 measurements (5.50%)
+
+ascii_5_6/add_operator time:   [60.211 ns 60.248 ns 60.294 ns]
+                      Found 14 outliers among 200 measurements (7.00%)
+
+ascii_5_6/format time:   [83.995 ns 84.033 ns 84.079 ns]
+                Found 13 outliers among 200 measurements (6.50%)
+
+ascii_5_6/format_preallocated time:   [45.058 ns 45.070 ns 45.083 ns]
+                             Found 20 outliers among 200 measurements (10.00%)
+
+ascii_5_6/to_owned_push time:   [60.242 ns 60.262 ns 60.287 ns]
+                       Found 13 outliers among 200 measurements (6.50%)
+
+ascii_5_6/slice_concat time:   [31.244 ns 31.259 ns 31.278 ns]
+                      Found 17 outliers among 200 measurements (8.50%)
+
+--- ascii_32_32 (64 B) ---
+
+ascii_32_32/preallocated time:   [34.325 ns 34.338 ns 34.352 ns]
+                        Found 11 outliers among 200 measurements (5.50%)
+
+ascii_32_32/from_push time:   [84.952 ns 84.982 ns 85.018 ns]
+                     Found 15 outliers among 200 measurements (7.50%)
+
+ascii_32_32/add_operator time:   [84.954 ns 85.081 ns 85.267 ns]
+                        Found 14 outliers among 200 measurements (7.00%)
+
+ascii_32_32/format time:   [109.53 ns 109.61 ns 109.71 ns]
+                  Found 30 outliers among 200 measurements (15.00%)
+
+ascii_32_32/format_preallocated time:   [46.590 ns 46.608 ns 46.630 ns]
+                               Found 22 outliers among 200 measurements (11.00%)
+
+ascii_32_32/to_owned_push time:   [84.936 ns 84.962 ns 84.993 ns]
+                         Found 12 outliers among 200 measurements (6.00%)
+
+ascii_32_32/slice_concat time:   [33.803 ns 33.815 ns 33.828 ns]
+                        Found 16 outliers among 200 measurements (8.00%)
+
+--- ascii_128_256 (384 B) ---
+
+ascii_128_256/preallocated time:   [57.138 ns 57.173 ns 57.215 ns]
+                          Found 20 outliers among 200 measurements (10.00%)
+
+ascii_128_256/from_push time:   [103.03 ns 103.06 ns 103.08 ns]
+                       Found 10 outliers among 200 measurements (5.00%)
+
+ascii_128_256/add_operator time:   [103.18 ns 103.21 ns 103.25 ns]
+                          Found 6 outliers among 200 measurements (3.00%)
+
+ascii_128_256/format time:   [125.29 ns 125.44 ns 125.62 ns]
+                    Found 6 outliers among 200 measurements (3.00%)
+
+ascii_128_256/format_preallocated time:   [68.247 ns 68.367 ns 68.473 ns]
+                                 Found 41 outliers among 200 measurements (20.50%)
+
+ascii_128_256/to_owned_push time:   [103.05 ns 103.09 ns 103.14 ns]
+                           Found 25 outliers among 200 measurements (12.50%)
+
+ascii_128_256/slice_concat time:   [56.719 ns 56.750 ns 56.787 ns]
+                          Found 20 outliers among 200 measurements (10.00%)
+
+--- ascii_1024_2048 (3072 B) ---
+
+ascii_1024_2048/preallocated time:   [104.79 ns 104.82 ns 104.86 ns]
+                            Found 25 outliers among 200 measurements (12.50%)
+
+ascii_1024_2048/from_push time:   [214.53 ns 214.60 ns 214.69 ns]
+                         Found 13 outliers among 200 measurements (6.50%)
+
+ascii_1024_2048/add_operator time:   [212.16 ns 212.24 ns 212.33 ns]
+                            Found 16 outliers among 200 measurements (8.00%)
+
+ascii_1024_2048/format time:   [243.81 ns 243.93 ns 244.07 ns]
+                      Found 15 outliers among 200 measurements (7.50%)
+
+ascii_1024_2048/format_preallocated time:   [121.54 ns 122.00 ns 122.70 ns]
+                                   Found 18 outliers among 200 measurements (9.00%)
+
+ascii_1024_2048/to_owned_push time:   [214.57 ns 214.65 ns 214.75 ns]
+                             Found 12 outliers among 200 measurements (6.00%)
+
+ascii_1024_2048/slice_concat time:   [104.74 ns 104.81 ns 104.89 ns]
+                            Found 17 outliers among 200 measurements (8.50%)
+
+--- ascii_4096_8192 (12288 B) ---
+
+ascii_4096_8192/preallocated time:   [310.14 ns 310.55 ns 311.01 ns]
+                            Found 9 outliers among 200 measurements (4.50%)
+
+ascii_4096_8192/from_push time:   [478.21 ns 479.67 ns 481.62 ns]
+                         Found 22 outliers among 200 measurements (11.00%)
+
+ascii_4096_8192/add_operator time:   [476.56 ns 477.79 ns 479.01 ns]
+
+ascii_4096_8192/format time:   [518.54 ns 519.70 ns 521.13 ns]
+                      Found 5 outliers among 200 measurements (2.50%)
+
+ascii_4096_8192/format_preallocated time:   [328.64 ns 329.31 ns 329.95 ns]
+                                   Found 11 outliers among 200 measurements (5.50%)
+
+ascii_4096_8192/to_owned_push time:   [482.24 ns 483.00 ns 483.77 ns]
+                             Found 9 outliers among 200 measurements (4.50%)
+
+ascii_4096_8192/slice_concat time:   [310.79 ns 311.21 ns 311.64 ns]
+                            Found 17 outliers among 200 measurements (8.50%)
+
+--- ascii_65536_131072 (196608 B) ---
+
+ascii_65536_131072/preallocated time:   [4.4861 µs 4.5045 µs 4.5277 µs]
+                               Found 12 outliers among 200 measurements (6.00%)
+
+ascii_65536_131072/from_push time:   [4.8958 µs 4.9009 µs 4.9074 µs]
+                            Found 42 outliers among 200 measurements (21.00%)
+
+ascii_65536_131072/add_operator time:   [4.9169 µs 4.9202 µs 4.9239 µs]
+                               Found 48 outliers among 200 measurements (24.00%)
+
+ascii_65536_131072/format time:   [4.6422 µs 4.6443 µs 4.6464 µs]
+                         Found 15 outliers among 200 measurements (7.50%)
+
+ascii_65536_131072/format_preallocated time:   [4.5334 µs 4.5357 µs 4.5381 µs]
+                                      Found 12 outliers among 200 measurements (6.00%)
+
+ascii_65536_131072/to_owned_push time:   [4.6127 µs 4.6141 µs 4.6159 µs]
+                                Found 57 outliers among 200 measurements (28.50%)
+
+ascii_65536_131072/slice_concat time:   [4.4689 µs 4.4913 µs 4.5200 µs]
+                               Found 9 outliers among 200 measurements (4.50%)
+
+--- utf8_5_6_chars (33 B) ---
+
+utf8_5_6_chars/preallocated time:   [35.263 ns 35.365 ns 35.471 ns]
+                           Found 3 outliers among 200 measurements (1.50%)
+
+utf8_5_6_chars/from_push time:   [86.503 ns 86.541 ns 86.586 ns]
+                        Found 30 outliers among 200 measurements (15.00%)
+
+utf8_5_6_chars/add_operator time:   [86.553 ns 86.598 ns 86.651 ns]
+                           Found 13 outliers among 200 measurements (6.50%)
+
+utf8_5_6_chars/format time:   [111.19 ns 111.33 ns 111.50 ns]
+
+utf8_5_6_chars/format_preallocated time:   [47.116 ns 47.133 ns 47.153 ns]
+                                  Found 24 outliers among 200 measurements (12.00%)
+
+utf8_5_6_chars/to_owned_push time:   [86.477 ns 86.504 ns 86.533 ns]
+                            Found 15 outliers among 200 measurements (7.50%)
+
+utf8_5_6_chars/slice_concat time:   [34.301 ns 34.311 ns 34.324 ns]
+                           Found 23 outliers among 200 measurements (11.50%)
+
+--- utf8_32_32_chars (192 B) ---
+
+utf8_32_32_chars/preallocated time:   [33.297 ns 33.310 ns 33.325 ns]
+                             Found 20 outliers among 200 measurements (10.00%)
+
+utf8_32_32_chars/from_push time:   [79.397 ns 79.417 ns 79.443 ns]
+                          Found 21 outliers among 200 measurements (10.50%)
+
+utf8_32_32_chars/add_operator time:   [79.374 ns 79.400 ns 79.432 ns]
+                             Found 10 outliers among 200 measurements (5.00%)
+
+utf8_32_32_chars/format time:   [102.13 ns 102.21 ns 102.28 ns]
+                       Found 4 outliers among 200 measurements (2.00%)
+
+utf8_32_32_chars/format_preallocated time:   [43.150 ns 43.530 ns 43.881 ns]
+
+utf8_32_32_chars/to_owned_push time:   [79.407 ns 79.434 ns 79.466 ns]
+                              Found 11 outliers among 200 measurements (5.50%)
+
+utf8_32_32_chars/slice_concat time:   [33.232 ns 33.244 ns 33.258 ns]
+                             Found 18 outliers among 200 measurements (9.00%)
+
+--- utf8_128_256_chars (1152 B) ---
+
+utf8_128_256_chars/preallocated time:   [70.414 ns 70.448 ns 70.489 ns]
+                               Found 20 outliers among 200 measurements (10.00%)
+
+utf8_128_256_chars/from_push time:   [155.91 ns 155.97 ns 156.04 ns]
+                            Found 11 outliers among 200 measurements (5.50%)
+
+utf8_128_256_chars/add_operator time:   [155.99 ns 156.06 ns 156.13 ns]
+                               Found 13 outliers among 200 measurements (6.50%)
+
+utf8_128_256_chars/format time:   [188.03 ns 188.14 ns 188.29 ns]
+                         Found 12 outliers among 200 measurements (6.00%)
+
+utf8_128_256_chars/format_preallocated time:   [90.142 ns 90.185 ns 90.236 ns]
+                                      Found 21 outliers among 200 measurements (10.50%)
+
+utf8_128_256_chars/to_owned_push time:   [155.89 ns 155.94 ns 156.01 ns]
+                                Found 21 outliers among 200 measurements (10.50%)
+
+utf8_128_256_chars/slice_concat time:   [70.484 ns 70.509 ns 70.540 ns]
+                               Found 15 outliers among 200 measurements (7.50%)
+
+--- utf8_1024_2048_chars (9216 B) ---
+
+utf8_1024_2048_chars/preallocated time:   [241.17 ns 241.29 ns 241.42 ns]
+                                 Found 24 outliers among 200 measurements (12.00%)
+
+utf8_1024_2048_chars/from_push time:   [389.22 ns 389.91 ns 390.55 ns]
+                              Found 1 outliers among 200 measurements (0.50%)
+
+utf8_1024_2048_chars/add_operator time:   [378.37 ns 378.56 ns 378.78 ns]
+                                 Found 26 outliers among 200 measurements (13.00%)
+
+utf8_1024_2048_chars/format time:   [408.16 ns 408.45 ns 408.77 ns]
+                           Found 19 outliers among 200 measurements (9.50%)
+
+utf8_1024_2048_chars/format_preallocated time:   [265.23 ns 265.65 ns 266.08 ns]
+                                        Found 4 outliers among 200 measurements (2.00%)
+
+utf8_1024_2048_chars/to_owned_push time:   [380.19 ns 380.83 ns 381.57 ns]
+
+utf8_1024_2048_chars/slice_concat time:   [240.88 ns 240.98 ns 241.11 ns]
+                                 Found 11 outliers among 200 measurements (5.50%)

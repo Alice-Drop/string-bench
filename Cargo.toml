@@ -1,0 +1,27 @@
+[package]
+name = "string_bench"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Allocation counts and timings for Rust string concatenation strategies, measured for the `&str + &str` API discussion"
+license = "MIT"
+repository = "https://github.com/AliceDrop/string-bench"
+keywords = ["benchmark", "string", "allocation", "criterion"]
+categories = ["development-tools::profiling"]
+
+[dev-dependencies]
+criterion = "0.5"
+
+# Suppress the empty libtest harness that cargo would otherwise run for the
+# library, so that `cargo bench -- <flags>` passes flags to Criterion only.
+[lib]
+bench = false
+
+[[bin]]
+name = "string_bench"
+path = "src/main.rs"
+bench = false
+
+[[bench]]
+name = "benchmark"
+harness = false

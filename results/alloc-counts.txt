@@ -1,0 +1,92 @@
+allocs/reallocs/bytes are per operation, averaged over 10 iterations.
+traffic = bytes allocated / bytes needed; cap/len > 1 means the capacity was over-estimated.
+
+--- ascii_5_6 (a = 5 B, b = 6 B, total = 11 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=   11.0 (need     11) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=   16.0 (need     11) traffic=1.45x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=   16.0 (need     11) traffic=1.45x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=   24.0 (need     11) traffic=2.18x cap/len=1.45
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=   11.0 (need     11) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=   16.0 (need     11) traffic=1.45x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=   11.0 (need     11) traffic=1.00x cap/len=1.00
+
+--- ascii_32_32 (a = 32 B, b = 32 B, total = 64 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=   64.0 (need     64) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=   96.0 (need     64) traffic=1.50x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=   96.0 (need     64) traffic=1.50x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=   96.0 (need     64) traffic=1.50x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=   64.0 (need     64) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=   96.0 (need     64) traffic=1.50x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=   64.0 (need     64) traffic=1.00x cap/len=1.00
+
+--- ascii_128_256 (a = 128 B, b = 256 B, total = 384 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=  384.0 (need    384) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=  512.0 (need    384) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=  512.0 (need    384) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=  512.0 (need    384) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=  384.0 (need    384) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=  512.0 (need    384) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=  384.0 (need    384) traffic=1.00x cap/len=1.00
+
+--- ascii_1024_2048 (a = 1024 B, b = 2048 B, total = 3072 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes= 3072.0 (need   3072) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes= 4096.0 (need   3072) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes= 4096.0 (need   3072) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes= 4096.0 (need   3072) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes= 3072.0 (need   3072) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes= 4096.0 (need   3072) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes= 3072.0 (need   3072) traffic=1.00x cap/len=1.00
+
+--- ascii_4096_8192 (a = 4096 B, b = 8192 B, total = 12288 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=12288.0 (need  12288) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=16384.0 (need  12288) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=16384.0 (need  12288) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=16384.0 (need  12288) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=12288.0 (need  12288) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=16384.0 (need  12288) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=12288.0 (need  12288) traffic=1.00x cap/len=1.00
+
+--- ascii_65536_131072 (a = 65536 B, b = 131072 B, total = 196608 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=196608.0 (need 196608) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=262144.0 (need 196608) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=262144.0 (need 196608) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=262144.0 (need 196608) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=196608.0 (need 196608) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=262144.0 (need 196608) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=196608.0 (need 196608) traffic=1.00x cap/len=1.00
+
+--- utf8_5_6_chars (a = 15 B, b = 18 B, total = 33 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=   33.0 (need     33) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=   48.0 (need     33) traffic=1.45x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=   48.0 (need     33) traffic=1.45x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=   48.0 (need     33) traffic=1.45x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=   33.0 (need     33) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=   48.0 (need     33) traffic=1.45x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=   33.0 (need     33) traffic=1.00x cap/len=1.00
+
+--- utf8_32_32_chars (a = 96 B, b = 96 B, total = 192 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes=  192.0 (need    192) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=  288.0 (need    192) traffic=1.50x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=  288.0 (need    192) traffic=1.50x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=  288.0 (need    192) traffic=1.50x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes=  192.0 (need    192) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=  288.0 (need    192) traffic=1.50x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes=  192.0 (need    192) traffic=1.00x cap/len=1.00
+
+--- utf8_128_256_chars (a = 384 B, b = 768 B, total = 1152 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes= 1152.0 (need   1152) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes= 1536.0 (need   1152) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes= 1536.0 (need   1152) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes= 1536.0 (need   1152) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes= 1152.0 (need   1152) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes= 1536.0 (need   1152) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes= 1152.0 (need   1152) traffic=1.00x cap/len=1.00
+
+--- utf8_1024_2048_chars (a = 3072 B, b = 6144 B, total = 9216 B) ---
+preallocated         allocs=1.0 reallocs=0.0 bytes= 9216.0 (need   9216) traffic=1.00x cap/len=1.00
+from_push            allocs=1.0 reallocs=1.0 bytes=12288.0 (need   9216) traffic=1.33x cap/len=1.00
+add_operator         allocs=1.0 reallocs=1.0 bytes=12288.0 (need   9216) traffic=1.33x cap/len=1.00
+format               allocs=1.0 reallocs=1.0 bytes=12288.0 (need   9216) traffic=1.33x cap/len=1.00
+format_preallocated  allocs=1.0 reallocs=0.0 bytes= 9216.0 (need   9216) traffic=1.00x cap/len=1.00
+to_owned_push        allocs=1.0 reallocs=1.0 bytes=12288.0 (need   9216) traffic=1.33x cap/len=1.00
+slice_concat         allocs=1.0 reallocs=0.0 bytes= 9216.0 (need   9216) traffic=1.00x cap/len=1.00
